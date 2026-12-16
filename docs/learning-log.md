@@ -1,7 +1,20 @@
 # Learning log
 
 ## Dec 14
-### What an LLM does?
-An LLM takes a input and predicts the next token (a word or a piece of a word) to occur, it is determined by the parameters/weights contained inside of the LLM. What an LLM does is it takes that ability and repeats the calculation many times so you get back sentences not just the next word predicted. We get those weights through pre-training the model and correcting the mistakes the models make using some mathmatical operation like backpropagation. Once pretraining is completed the weights are frozen.
-### Why an AI agent needs tools?
-AI agents needs tools to better solve specfic problems. Because LLM's weights are frozen it only can do what it was taught to do, to help the agent gain more context on task we give it the ability to use tools. Reading files, running test, and the ability to check its work are all abilites gained when connecting AI agents to the tools. The tools themselves are not operated by the agent but instead called upon by the agent run on there own and the AI agent can view the outputs of the tool.  
+
+### What does an LLM do?
+An LLM takes an input and predicts the next token (a word or a piece of a word), based on the parameters/weights inside the model. It repeats that prediction many times, so you get back whole sentences, not just one word. The weights come from pre-training the model and correcting its mistakes with a mathematical method called backpropagation. Once training is done, the weights are frozen.
+
+### Why does an AI agent need tools?
+Because an LLM's weights are frozen, it can only do what it learned in training. Tools give the agent more context and the ability to act: reading files, running tests, and checking its own work. The agent doesn't run the tools itself. It asks for a tool, the tool runs on its own, and the agent reads the output to decide what to do next.
+
+## Dec 15
+
+### What is an agent loop, and what are its stop conditions?
+An agent loop is the backbone of an agent. The loop has the model repeat a set of steps to work toward a goal. Through tools, LLMs can request programs to do certain tasks. The loop stops if either of two things is true: one, it has run n times, which is `MAX_TURNS` in my program; two, the model replies with text and calls no tools.
+
+### Who actually runs a tool, the model or your code?
+The model only requests a tool to be used, and my code runs it. A model can only request tools from the menu you give it.
+
+### What surprised you running it on an 8B model?
+Running it locally, I expected slower responses. The first turn took about 90 seconds to load the model, but the rest only took about 40 seconds. Because the instruction was to "explain the bug and the fix," the model found the bug but couldn't fix it, since it had no tool to edit files. The loop stopped because the model responded in text.
