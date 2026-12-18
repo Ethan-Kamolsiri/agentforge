@@ -1,5 +1,5 @@
 import unittest
-from mathutils import average
+from agents.rawloop.sandbox.mathutils import average
 
 class TestAverage(unittest.TestCase):
     def test_average(self):
