@@ -18,3 +18,11 @@ The model only requests a tool to be used, and my code runs it. A model can only
 
 ### What surprised you running it on an 8B model?
 Running it locally, I expected slower responses. The first turn took about 90 seconds to load the model, but the rest only took about 40 seconds. Because the instruction was to "explain the bug and the fix," the model found the bug but couldn't fix it, since it had no tool to edit files. The loop stopped because the model responded in text.
+
+## Dec 16
+
+### Permissions vs CLAUDE.md
+Claude Code permissions are rules in `.claude/settings.json` that deny, ask, or allow specific actions, like reading `.env` or running `git push`. Claude Code enforces them before a tool runs, checking deny first, then ask, then allow, so a deny always wins. `CLAUDE.md` is different: it's guidance loaded into every session, and the model can still ignore it. Research ([Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988)) found that context files often don't improve results and raise cost by over 20%, so CLAUDE.md should hold just enough information: things the agent can't learn from the code, like my intentional sandbox bug, and not summaries it could read itself.
+
+ 
+ 
